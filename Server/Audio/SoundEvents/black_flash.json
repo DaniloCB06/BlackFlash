@@ -1,0 +1,16 @@
+﻿{
+  "AudioCategory": "black_flash",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/black_flash.ogg"
+      ],
+      "Volume": 0.0,
+      "StartDelay": 0.0,
+      "Looping": false,
+      "Probability": 100,
+      "ProbabilityRerollDelay": 0.0,
+      "RoundRobinHistorySize": 0
+    }
+  ]
+}

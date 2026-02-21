@@ -1,0 +1,13 @@
+{
+  "Group": "com.blackflash",
+  "Name": "BlackFlash",
+  "Version": "1.0.0",
+  "Authors": [
+    { "Name": "FoToom" }
+  ],
+  "ServerVersion": ">=2026.02.17-255364b8e",
+  "Main": "com.blackflash.BlackFlashMain",
+  "Dependencies": { },
+  "OptionalDependencies": { },
+  "IncludesAssetPack": true
+}

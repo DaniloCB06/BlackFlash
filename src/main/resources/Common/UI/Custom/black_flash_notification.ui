@@ -1,0 +1,44 @@
+Group #BlackFlashToast {
+  LayoutMode: Left;
+  Anchor: (Right: 32, Bottom: 175, Width: 330, Height: 44);
+  Background: #252525(0.6);
+
+  Group #BlackFlashIcon {
+    Anchor: (Left: 6, Top: 5, Width: 34, Height: 34);
+    Background: "icons/black_flash_icon.png";
+  }
+
+  Group #BlackFlashTextGroup {
+    Anchor: (Left: 42, Top: 0, Width: 280, Height: 44);
+
+    Label #BlackFlashTextOutlineLeft {
+      Anchor: (Left: -1, Top: 0, Width: 280, Height: 44);
+      Text: "Black Flash! x10";
+      Style: (FontSize: 25, TextColor: #ff0000, RenderBold: true, HorizontalAlignment: Start, VerticalAlignment: Center);
+    }
+
+    Label #BlackFlashTextOutlineRight {
+      Anchor: (Left: 1, Top: 0, Width: 280, Height: 44);
+      Text: "Black Flash! x10";
+      Style: (FontSize: 25, TextColor: #ff0000, RenderBold: true, HorizontalAlignment: Start, VerticalAlignment: Center);
+    }
+
+    Label #BlackFlashTextOutlineUp {
+      Anchor: (Left: 0, Top: -1, Width: 280, Height: 44);
+      Text: "Black Flash! x10";
+      Style: (FontSize: 25, TextColor: #ff0000, RenderBold: true, HorizontalAlignment: Start, VerticalAlignment: Center);
+    }
+
+    Label #BlackFlashTextOutlineDown {
+      Anchor: (Left: 0, Top: 1, Width: 280, Height: 44);
+      Text: "Black Flash! x10";
+      Style: (FontSize: 25, TextColor: #ff0000, RenderBold: true, HorizontalAlignment: Start, VerticalAlignment: Center);
+    }
+
+    Label #BlackFlashText {
+      Anchor: (Left: 0, Top: 0, Width: 280, Height: 44);
+      Text: "Black Flash! x10";
+      Style: (FontSize: 25, TextColor: #000000, RenderBold: true, HorizontalAlignment: Start, VerticalAlignment: Center);
+    }
+  }
+}

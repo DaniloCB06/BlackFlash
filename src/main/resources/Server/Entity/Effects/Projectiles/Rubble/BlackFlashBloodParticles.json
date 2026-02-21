@@ -1,0 +1,122 @@
+{
+  "Duration": 0.15,
+  "ApplicationEffects": {
+    "Particles": [
+      {
+        "SystemId": "Stone_Bounce",
+        "TargetEntityPart": "Entity",
+        "Scale": 2.4,
+        "Color": "#ff0000",
+        "PositionOffset": {
+          "Y": 1
+        }
+      },
+      {
+        "SystemId": "Stone_Bounce",
+        "TargetEntityPart": "Entity",
+        "Scale": 1.8,
+        "Color": "#000000",
+        "PositionOffset": {
+          "Y": 1
+        }
+      },
+      {
+        "SystemId": "Block_Hit_Mud",
+        "TargetEntityPart": "Entity",
+        "Scale": 1.4,
+        "Color": "#ff0000",
+        "PositionOffset": {
+          "Y": 1
+        }
+      },
+      {
+        "SystemId": "Block_Hit_Mud",
+        "TargetEntityPart": "Entity",
+        "Scale": 1.0,
+        "Color": "#000000",
+        "PositionOffset": {
+          "Y": 1
+        }
+      },
+      {
+        "SystemId": "Water_Sprint",
+        "TargetEntityPart": "Entity",
+        "Scale": 1.5,
+        "Color": "#ff0000",
+        "PositionOffset": {
+          "Y": 0.3
+        },
+        "DetachedFromModel": true
+      },
+      {
+        "SystemId": "Water_Sprint",
+        "TargetEntityPart": "Entity",
+        "Scale": 1.1,
+        "Color": "#000000",
+        "PositionOffset": {
+          "Y": 0.3
+        },
+        "DetachedFromModel": true
+      },
+      {
+        "SystemId": "Stone_Bounce",
+        "TargetEntityPart": "Entity",
+        "Scale": 1.9,
+        "Color": "#ff0000",
+        "PositionOffset": {
+          "Y": 0.8
+        }
+      },
+      {
+        "SystemId": "Stone_Bounce",
+        "TargetEntityPart": "Entity",
+        "Scale": 1.4,
+        "Color": "#000000",
+        "PositionOffset": {
+          "Y": 0.8
+        }
+      },
+      {
+        "SystemId": "Block_Hit_Mud",
+        "TargetEntityPart": "Entity",
+        "Scale": 1.2,
+        "Color": "#ff0000",
+        "PositionOffset": {
+          "Y": 0.9
+        }
+      },
+      {
+        "SystemId": "Block_Hit_Mud",
+        "TargetEntityPart": "Entity",
+        "Scale": 0.8,
+        "Color": "#000000",
+        "PositionOffset": {
+          "Y": 0.9
+        }
+      },
+      {
+        "SystemId": "Water_Sprint",
+        "TargetEntityPart": "Entity",
+        "Scale": 1.2,
+        "Color": "#ff0000",
+        "PositionOffset": {
+          "Y": 0.2
+        },
+        "DetachedFromModel": true
+      },
+      {
+        "SystemId": "Water_Sprint",
+        "TargetEntityPart": "Entity",
+        "Scale": 0.9,
+        "Color": "#000000",
+        "PositionOffset": {
+          "Y": 0.2
+        },
+        "DetachedFromModel": true
+      }
+    ],
+    "EntityTopTint": "#1a0000",
+    "EntityBottomTint": "#000000"
+  },
+  "OverlapBehavior": "Ignore"
+}
