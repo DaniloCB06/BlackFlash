@@ -6,10 +6,14 @@ import com.blackflash.util.NotificationHelper;
 import com.hypixel.hytale.component.ArchetypeChunk;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.component.ResourceType;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.SystemGroup;
 import com.hypixel.hytale.component.query.Query;
+import com.hypixel.hytale.component.spatial.SpatialResource;
 import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffect;
+import com.hypixel.hytale.server.core.asset.type.entityeffect.config.OverlapBehavior;
+import com.hypixel.hytale.server.core.asset.type.model.config.ModelParticle;
 import com.hypixel.hytale.server.core.asset.type.soundevent.config.SoundEvent;
 import com.hypixel.hytale.server.core.entity.effect.EffectControllerComponent;
 import com.hypixel.hytale.server.core.entity.UUIDComponent;
@@ -18,11 +22,13 @@ import com.hypixel.hytale.server.core.modules.entity.component.BoundingBox;
 import com.hypixel.hytale.server.core.modules.entity.component.TransformComponent;
 import com.hypixel.hytale.server.core.modules.entity.damage.Damage;
 import com.hypixel.hytale.server.core.modules.entity.damage.DamageEventSystem;
+import com.hypixel.hytale.server.core.modules.entity.EntityModule;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatMap;
 import com.hypixel.hytale.server.core.modules.entitystats.EntityStatValue;
 import com.hypixel.hytale.server.core.modules.entitystats.asset.DefaultEntityStatTypes;
 import com.hypixel.hytale.server.core.asset.type.particle.config.ParticleSpawnerGroup;
 import com.hypixel.hytale.server.core.asset.type.particle.config.ParticleSystem;
+import com.hypixel.hytale.server.core.asset.type.particle.config.WorldParticle;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.ParticleUtil;
@@ -33,6 +39,7 @@ import com.hypixel.hytale.protocol.Color;
 import com.hypixel.hytale.protocol.Rangef;
 import com.hypixel.hytale.protocol.SoundCategory;
 import com.hypixel.hytale.protocol.packets.interface_.NotificationStyle;
+import it.unimi.dsi.fastutil.objects.ObjectList;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -57,6 +64,7 @@ public class BlackFlashDamageSystem extends DamageEventSystem {
     private static volatile Field EFFECT_PARTICLES_FIELD;
     private static volatile Field MODEL_PARTICLE_COLOR_FIELD;
     private static volatile Field EFFECT_PACKET_CACHE_FIELD;
+    private static volatile Field APPLICATION_PARTICLES_FIELD;
 
     private final BlackFlashConfig config;
     private final BlackFlashHudManager hudManager;
@@ -250,21 +258,36 @@ public class BlackFlashDamageSystem extends DamageEventSystem {
             return;
         }
 
-        EffectControllerComponent controller = store.getComponent(
-                targetRef,
-                EffectControllerComponent.getComponentType()
-        );
-        if (controller == null) {
-            return;
-        }
-
         EntityEffect effect = EntityEffect.getAssetMap().getAsset(BLACK_FLASH_EFFECT_ID);
         if (effect == null) {
             return;
         }
 
         applyParticleMixIfNeeded(effect);
-        controller.addEffect(targetRef, effect, store);
+
+        EffectControllerComponent controller = store.getComponent(
+                targetRef,
+                EffectControllerComponent.getComponentType()
+        );
+
+        boolean applied = false;
+        if (controller != null) {
+            try {
+                applied = controller.addEffect(
+                        targetRef,
+                        effect,
+                        effect.getDuration(),
+                        OverlapBehavior.OVERWRITE,
+                        store
+                );
+            } catch (Throwable ignored) {
+                applied = false;
+            }
+        }
+
+        if (!applied) {
+            spawnBlackFlashParticlesFallback(targetRef, store, effect);
+        }
     }
 
     private void applyBlackFlashRecovery(Ref<EntityStore> attackerRef, Store<EntityStore> store) {
@@ -453,6 +476,96 @@ public class BlackFlashDamageSystem extends DamageEventSystem {
             particlesField.set(applicationEffects, mixed);
             clearEffectPacketCache(effect);
         } catch (Throwable ignored) {
+        }
+    }
+
+    private void spawnBlackFlashParticlesFallback(Ref<EntityStore> targetRef, Store<EntityStore> store, EntityEffect effect) {
+        if (targetRef == null || store == null || effect == null) {
+            return;
+        }
+
+        TransformComponent transform = store.getComponent(
+                targetRef,
+                TransformComponent.getComponentType()
+        );
+        if (transform == null) {
+            return;
+        }
+
+        Vector3d basePosition = transform.getPosition().clone();
+        ModelParticle[] particles = getEffectParticles(effect);
+        if (particles == null || particles.length == 0) {
+            return;
+        }
+
+        java.util.List<Ref<EntityStore>> viewers = collectNearbyPlayers(basePosition, store);
+        if (viewers == null || viewers.isEmpty()) {
+            return;
+        }
+
+        for (ModelParticle particle : particles) {
+            if (particle == null) {
+                continue;
+            }
+            WorldParticle worldParticle = new WorldParticle(
+                    particle.getSystemId(),
+                    particle.getColor(),
+                    particle.getScale(),
+                    particle.getPositionOffset(),
+                    particle.getRotationOffset()
+            );
+            ParticleUtil.spawnParticleEffect(worldParticle, basePosition, viewers, store);
+        }
+    }
+
+    private ModelParticle[] getEffectParticles(EntityEffect effect) {
+        try {
+            Field effectsField = EFFECT_PARTICLES_FIELD;
+            if (effectsField == null) {
+                effectsField = EntityEffect.class.getDeclaredField("applicationEffects");
+                effectsField.setAccessible(true);
+                EFFECT_PARTICLES_FIELD = effectsField;
+            }
+
+            Object applicationEffects = effectsField.get(effect);
+            if (applicationEffects == null) {
+                return null;
+            }
+
+            Field particlesField = APPLICATION_PARTICLES_FIELD;
+            if (particlesField == null) {
+                particlesField = applicationEffects.getClass().getDeclaredField("particles");
+                particlesField.setAccessible(true);
+                APPLICATION_PARTICLES_FIELD = particlesField;
+            }
+
+            Object value = particlesField.get(applicationEffects);
+            if (value instanceof ModelParticle[]) {
+                return (ModelParticle[]) value;
+            }
+        } catch (Throwable ignored) {
+        }
+        return null;
+    }
+
+    private java.util.List<Ref<EntityStore>> collectNearbyPlayers(Vector3d position, Store<EntityStore> store) {
+        if (position == null || store == null) {
+            return null;
+        }
+        try {
+            ResourceType playerSpatial = EntityModule.get().getPlayerSpatialResourceType();
+            if (playerSpatial == null) {
+                return null;
+            }
+            SpatialResource resource = (SpatialResource) store.getResource(playerSpatial);
+            if (resource == null) {
+                return null;
+            }
+            ObjectList<Ref<EntityStore>> refs = SpatialResource.getThreadLocalReferenceList();
+            resource.getSpatialStructure().collect(position, ParticleUtil.DEFAULT_PARTICLE_DISTANCE, refs);
+            return refs;
+        } catch (Throwable ignored) {
+            return null;
         }
     }
 
