@@ -16,6 +16,8 @@ import java.nio.charset.StandardCharsets;
 public class BlackFlashConfig {
     public double chancePercent = 0.05;
     public double damageMultiplier = 100.0;
+    public double streakMultiplier = 1.0;
+    public String streakChatMessage = "{player} is on a Black Flash streak of: {streak}x";
     public boolean enableNotification = true;
     public String notificationMessage = "Black Flash! x{multiplier}";
     public String notificationStyle = "Danger";
@@ -81,6 +83,14 @@ public class BlackFlashConfig {
 
         if (damageMultiplier < 0.0) {
             damageMultiplier = 0.0;
+        }
+
+        if (streakMultiplier < 0.0) {
+            streakMultiplier = 0.0;
+        }
+
+        if (streakChatMessage == null || streakChatMessage.isBlank()) {
+            streakChatMessage = "{player} is on a Black Flash streak of: {streak}x";
         }
 
         if (notificationMessage == null || notificationMessage.isBlank()) {

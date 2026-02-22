@@ -11,6 +11,7 @@ import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.SystemGroup;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.spatial.SpatialResource;
+import com.hypixel.hytale.server.core.Message;
 import com.hypixel.hytale.server.core.asset.type.entityeffect.config.EntityEffect;
 import com.hypixel.hytale.server.core.asset.type.entityeffect.config.OverlapBehavior;
 import com.hypixel.hytale.server.core.asset.type.model.config.ModelParticle;
@@ -44,6 +45,7 @@ import it.unimi.dsi.fastutil.objects.ObjectList;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Locale;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.atomic.AtomicReference;
@@ -59,6 +61,8 @@ public class BlackFlashDamageSystem extends DamageEventSystem {
     private static final double DIGIT_Y_OFFSET = 0.0;
     private static final float DEFAULT_HIT_SPLAT_LIFE = 0.5f;
     private static final float MIN_HIT_SPLAT_LIFE = 0.05f;
+    private static final java.awt.Color CHAT_RED = new java.awt.Color(255, 60, 60);
+    private static final java.awt.Color CHAT_GRAY = new java.awt.Color(176, 182, 192);
 
     private static volatile Field PARTICLE_LIFE_SPAN_FIELD;
     private static volatile Field EFFECT_PARTICLES_FIELD;
@@ -68,6 +72,7 @@ public class BlackFlashDamageSystem extends DamageEventSystem {
 
     private final BlackFlashConfig config;
     private final BlackFlashHudManager hudManager;
+    private final ConcurrentHashMap<UUID, Integer> blackFlashStreaks = new ConcurrentHashMap<>();
 
     private volatile double appliedHitSplatDuration = -1.0;
     private volatile double appliedRedParticlePercent = -1.0;
@@ -112,13 +117,33 @@ public class BlackFlashDamageSystem extends DamageEventSystem {
             return;
         }
 
+        PlayerRef playerRef = store.getComponent(attackerRef, PlayerRef.getComponentType());
+        if (playerRef == null) {
+            UUIDComponent uuidComponent = store.getComponent(attackerRef, UUIDComponent.getComponentType());
+            if (uuidComponent != null) {
+                Universe universe = Universe.get();
+                if (universe != null) {
+                    playerRef = universe.getPlayer(uuidComponent.getUuid());
+                }
+            }
+        }
+
+        UUID attackerUuid = resolvePlayerUuid(attackerRef, store, playerRef);
+
         double chance = chancePercent / 100.0;
         if (ThreadLocalRandom.current().nextDouble() >= chance) {
+            resetBlackFlashStreak(attackerUuid);
             return;
         }
 
+        int streak = incrementBlackFlashStreak(attackerUuid);
+        if (streak < 1) {
+            streak = 1;
+        }
+
         float baseAmount = damage.getAmount();
-        float finalAmount = (float) (baseAmount * damageMultiplier);
+        double streakFactor = streak * Math.max(0.0, config.streakMultiplier);
+        float finalAmount = (float) (baseAmount * damageMultiplier * streakFactor);
         if (finalAmount <= 0.0f) {
             return;
         }
@@ -134,18 +159,8 @@ public class BlackFlashDamageSystem extends DamageEventSystem {
 
         applyBlackFlashRecovery(attackerRef, store);
 
-        PlayerRef playerRef = store.getComponent(attackerRef, PlayerRef.getComponentType());
-        if (playerRef == null) {
-            UUIDComponent uuidComponent = store.getComponent(attackerRef, UUIDComponent.getComponentType());
-            if (uuidComponent != null) {
-                Universe universe = Universe.get();
-                if (universe != null) {
-                    playerRef = universe.getPlayer(uuidComponent.getUuid());
-                }
-            }
-        }
-
         if (playerRef != null) {
+            sendBlackFlashStreakMessage(playerRef, attacker, streak);
             playBlackFlashSound(playerRef);
 
             if (config.enableNotification) {
@@ -212,6 +227,77 @@ public class BlackFlashDamageSystem extends DamageEventSystem {
                 .replace("{base}", formatNumber(baseAmount))
                 .replace("{damage}", formatNumber(finalAmount))
                 .replace("{chance}", formatNumber(chancePercent));
+    }
+
+    private UUID resolvePlayerUuid(Ref<EntityStore> attackerRef, Store<EntityStore> store, PlayerRef playerRef) {
+        if (playerRef != null) {
+            try {
+                return playerRef.getUuid();
+            } catch (Throwable ignored) {
+            }
+        }
+        if (attackerRef != null && store != null) {
+            UUIDComponent uuidComponent = store.getComponent(attackerRef, UUIDComponent.getComponentType());
+            if (uuidComponent != null) {
+                return uuidComponent.getUuid();
+            }
+        }
+        return null;
+    }
+
+    private int incrementBlackFlashStreak(UUID uuid) {
+        if (uuid == null) {
+            return 1;
+        }
+        return blackFlashStreaks.merge(uuid, 1, Integer::sum);
+    }
+
+    private void resetBlackFlashStreak(UUID uuid) {
+        if (uuid == null) {
+            return;
+        }
+        blackFlashStreaks.remove(uuid);
+    }
+
+    private void sendBlackFlashStreakMessage(PlayerRef playerRef, Player attacker, int streak) {
+        if (playerRef == null || attacker == null || streak <= 0) {
+            return;
+        }
+
+        String playerName = attacker.getDisplayName();
+        if (playerName == null || playerName.isBlank()) {
+            playerName = "Player";
+        }
+
+        String template = config != null ? config.streakChatMessage : null;
+        if (template == null || template.isBlank()) {
+            template = "{player} is on a Black Flash streak of: {streak}x";
+        }
+
+        String formatted = template.replace("{player}", playerName);
+        String[] parts = splitOnce(formatted, "{streak}");
+
+        Message message = Message.join(
+                Message.raw("[BlackFlash]").color(CHAT_RED),
+                Message.raw(" " + parts[0]).color(CHAT_GRAY),
+                Message.raw(Integer.toString(streak)).color(CHAT_RED),
+                Message.raw(parts[1]).color(CHAT_GRAY)
+        );
+
+        playerRef.sendMessage(message);
+    }
+
+    private static String[] splitOnce(String text, String token) {
+        if (text == null) {
+            return new String[]{"", ""};
+        }
+        int idx = text.indexOf(token);
+        if (idx < 0) {
+            return new String[]{text + " ", ""};
+        }
+        String before = text.substring(0, idx);
+        String after = text.substring(idx + token.length());
+        return new String[]{before, after};
     }
 
     private static String formatNumber(double value) {

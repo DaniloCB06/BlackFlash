@@ -4,6 +4,9 @@ BlackFlash adds a rare, high-impact critical strike to Hytale combat. Each playe
 
 This mod is server-side and uses a JSON config file to let you tune the experience.
 
+![alt text](image-1.png)
+
+
 ## Features
 1. Chance-based damage multiplier on player attacks.
 2. Custom HUD notification (icon + text) when a Black Flash occurs.
@@ -11,9 +14,24 @@ This mod is server-side and uses a JSON config file to let you tune the experien
 4. Optional sound effect on Black Flash.
 5. Blood particle burst with configurable red/black mix.
 6. Optional health and stamina recovery on Black Flash.
+7. Streak multiplier: consecutive Black Flash hits scale damage even higher.
+8. Colored streak chat message to the player when a streak continues.
+
+
+
+![alt text](image.png)
 
 ## Recommended Dependencies
 To get the full experience, the **MultipleHud** mod is highly recommended. It helps ensure the custom HUD elements from BlackFlash display properly alongside other UI elements.
+
+## Streak Multiplier Example
+With `streakMultiplier` set to `1.0`, the streak scaling works like this:
+
+1. Damage 20 = 20
+2. Damage 20 + Black Flash = 20 x X
+3. Damage 20 + 2 Black Flash in a row = 20 x 2 x X
+4. Damage 20 + 3 Black Flash in a row = 20 x 3 x X
+5. And so on...
 
 ## Configuration
 The config file is created automatically at:
@@ -25,6 +43,8 @@ Below is the default configuration and what each field does:
 {
   "chancePercent": 0.05,
   "damageMultiplier": 100.0,
+  "streakMultiplier": 1.0,
+  "streakChatMessage": "{player} is on a Black Flash streak of: {streak}x",
   "enableNotification": true,
   "notificationMessage": "Black Flash! x{multiplier}",
   "notificationStyle": "Danger",
@@ -49,6 +69,11 @@ Below is the default configuration and what each field does:
    Chance (in %) for a Black Flash to trigger on each attack. Example: `0.05` = 0.05%.
 2. `damageMultiplier`
    Multiplier applied to the attack damage when Black Flash triggers.
+3. `streakMultiplier`
+   Additional multiplier applied to the Black Flash streak count. (Multiplier `1.0` = 1 time: )
+4. `streakChatMessage`
+   Chat message template shown to the player on a Black Flash streak.
+   Placeholders: `{player}`, `{streak}`.
 3. `enableNotification`
    Enables the notification/HUD message on Black Flash.
 4. `notificationMessage`
