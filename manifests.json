@@ -1,7 +1,7 @@
 [{
   "Group": "Hytale",
   "Name": "AssetEditor",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.asseteditor.AssetEditorPlugin",
   "ServerVersion": "*",
@@ -14,7 +14,7 @@
 ,{
   "Group": "Hytale",
   "Name": "BlockSpawner",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.blockspawner.BlockSpawnerPlugin",
   "ServerVersion": "*",
@@ -28,7 +28,7 @@
 ,{
   "Group": "Hytale",
   "Name": "BlockTick",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.blocktick.BlockTickPlugin",
   "ServerVersion": "*",
@@ -39,7 +39,7 @@
 ,{
   "Group": "Hytale",
   "Name": "BlockPhysics",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.blockphysics.BlockPhysicsPlugin",
   "ServerVersion": "*",
@@ -51,7 +51,7 @@
 ,{
   "Group": "Hytale",
   "Name": "BuilderTools",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.buildertools.BuilderToolsPlugin",
   "ServerVersion": "*",
@@ -62,7 +62,7 @@
 ,{
   "Group": "Hytale",
   "Name": "Crafting",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.crafting.CraftingPlugin",
   "ServerVersion": "*",
@@ -75,7 +75,7 @@
 ,{
   "Group": "Hytale",
   "Name": "CommandMacro",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.commandmacro.MacroCommandPlugin",
   "ServerVersion": "*"
@@ -83,7 +83,7 @@
 ,{
   "Group": "Hytale",
   "Name": "Instances",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.instances.InstancesPlugin",
   "ServerVersion": "*",
@@ -96,7 +96,7 @@
 ,{
   "Group": "Hytale",
   "Name": "LANDiscovery",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.landiscovery.LANDiscoveryPlugin",
   "ServerVersion": "*"
@@ -104,7 +104,7 @@
 ,{
   "Group": "Hytale",
   "Name": "NPC",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.server.npc.NPCPlugin",
   "ServerVersion": "*",
@@ -134,7 +134,7 @@
 ,{
   "Group": "Hytale",
   "Name": "NPCObjectives",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.adventure.npcobjectives.NPCObjectivesPlugin",
   "ServerVersion": "*",
@@ -148,7 +148,7 @@
 ,{
   "Group": "Hytale",
   "Name": "ObjectiveReputation",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.adventure.objectivereputation.ObjectiveReputationPlugin",
   "ServerVersion": "*",
@@ -160,7 +160,7 @@
 ,{
   "Group": "Hytale",
   "Name": "Objectives",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.adventure.objectives.ObjectivePlugin",
   "ServerVersion": "*",
@@ -174,7 +174,7 @@
 ,{
   "Group": "Hytale",
   "Name": "ObjectiveShop",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.adventure.objectiveshop.ObjectiveShopPlugin",
   "ServerVersion": "*",
@@ -186,7 +186,7 @@
 ,{
   "Group": "Hytale",
   "Name": "Path",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.path.PathPlugin",
   "ServerVersion": "*",
@@ -198,7 +198,7 @@
 ,{
   "Group": "Hytale",
   "Name": "Reputation",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.adventure.reputation.ReputationPlugin",
   "ServerVersion": "*",
@@ -209,7 +209,7 @@
 ,{
   "Group": "Hytale",
   "Name": "NPCReputation",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.adventure.npcreputation.NPCReputationPlugin",
   "ServerVersion": "*",
@@ -222,7 +222,7 @@
 ,{
   "Group": "Hytale",
   "Name": "Shop",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.adventure.shop.ShopPlugin",
   "ServerVersion": "*",
@@ -233,7 +233,7 @@
 ,{
   "Group": "Hytale",
   "Name": "ShopReputation",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.adventure.shopreputation.ShopReputationPlugin",
   "ServerVersion": "*",
@@ -245,7 +245,7 @@
 ,{
   "Group": "Hytale",
   "Name": "NPCShop",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.adventure.npcshop.NPCShopPlugin",
   "ServerVersion": "*",
@@ -258,7 +258,7 @@
 ,{
   "Group": "Hytale",
   "Name": "NPCEditor",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.npceditor.NPCEditorPlugin",
   "ServerVersion": "*",
@@ -270,7 +270,7 @@
 ,{
   "Group": "Hytale",
   "Name": "Stash",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.adventure.stash.StashPlugin",
   "ServerVersion": "*",
@@ -282,7 +282,7 @@
 ,{
   "Group": "Hytale",
   "Name": "TagSet",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.tagset.TagSetPlugin",
   "ServerVersion": "*"
@@ -290,7 +290,7 @@
 ,{
   "Group": "Hytale",
   "Name": "Teleport",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.teleport.TeleportPlugin",
   "ServerVersion": "*",
@@ -302,7 +302,7 @@
 ,{
   "Group": "Hytale",
   "Name": "Fluid",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.fluid.FluidPlugin",
   "ServerVersion": "*",
@@ -314,7 +314,7 @@
 ,{
   "Group": "Hytale",
   "Name": "Weather",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.weather.WeatherPlugin",
   "ServerVersion": "*",
@@ -325,7 +325,7 @@
 ,{
   "Group": "Hytale",
   "Name": "WorldGen",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.worldgen.WorldGenPlugin",
   "ServerVersion": "*",
@@ -336,7 +336,7 @@
 ,{
   "Group": "Hytale",
   "Name": "Farming",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.adventure.farming.FarmingPlugin",
   "ServerVersion": "*",
@@ -349,7 +349,7 @@
 ,{
   "Group": "Hytale",
   "Name": "Camera",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.adventure.camera.CameraPlugin",
   "ServerVersion": "*",
@@ -362,7 +362,7 @@
 ,{
   "Group": "Hytale",
   "Name": "WorldLocationCondition",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.adventure.worldlocationcondition.WorldLocationConditionPlugin",
   "ServerVersion": "*",
@@ -372,7 +372,7 @@
 ,{
   "Group": "Hytale",
   "Name": "NPCCombatActionEvaluator",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.npccombatactionevaluator.NPCCombatActionEvaluatorPlugin",
   "ServerVersion": "*",
@@ -383,7 +383,7 @@
 ,{
   "Group": "Hytale",
   "Name": "Model",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.model.ModelPlugin",
   "ServerVersion": "*"
@@ -392,7 +392,7 @@
   "Group": "Hytale",
   "Name": "Mantling",
   "Description": "Enable mantling",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.mantling.MantlingPlugin",
   "ServerVersion": "*"
@@ -401,7 +401,7 @@
   "Group": "Hytale",
   "Name": "SafetyRoll",
   "Description": "Enable Safety Roll",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.safetyroll.SafetyRollPlugin",
   "ServerVersion": "*"
@@ -410,7 +410,7 @@
   "Group": "Hytale",
   "Name": "SprintForce",
   "Description": "Enable sprint acceleration/deceleration",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.sprintforce.SprintForcePlugin",
   "ServerVersion": "*"
@@ -419,7 +419,7 @@
   "Group": "Hytale",
   "Name": "CrouchSlide",
   "Description": "Enable Crouch Sliding",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.crouchslide.CrouchSlidePlugin",
   "ServerVersion": "*"
@@ -428,7 +428,7 @@
   "Group": "Hytale",
   "Name": "Parkour",
   "Description": "Module to add a timer with a checkpoint system",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.parkour.ParkourPlugin",
   "ServerVersion": "*",
@@ -440,7 +440,7 @@
   "Group": "Hytale",
   "Name": "Mounts",
   "Description": "Module to add mounts",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.mounts.MountPlugin",
   "ServerVersion": "*",
@@ -452,7 +452,7 @@
 ,{
   "Group": "Hytale",
   "Name": "HytaleGenerator",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.hytalegenerator.plugin.HytaleGenerator",
   "ServerVersion": "*"
@@ -460,7 +460,7 @@
 ,{
   "Group": "Hytale",
   "Name": "Teleporter",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.adventure.teleporter.TeleporterPlugin",
   "ServerVersion": "*",
@@ -472,7 +472,7 @@
 ,{
   "Group": "Hytale",
   "Name": "Memories",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.adventure.memories.MemoriesPlugin",
   "ServerVersion": "*",
@@ -483,7 +483,7 @@
 ,{
   "Group": "Hytale",
   "Name": "Deployables",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.deployables.DeployablesPlugin",
   "ServerVersion": "*"
@@ -492,7 +492,7 @@
   "Group": "Hytale",
   "Name": "Portals",
   "Description": "Module to add portals",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.portals.PortalsPlugin",
   "ServerVersion": "*",
@@ -506,7 +506,7 @@
   "Group": "Hytale",
   "Name": "Beds",
   "Description": "Module to handle beds and sleeping in them",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.beds.BedsPlugin",
   "ServerVersion": "*",
@@ -517,7 +517,7 @@
 ,{
   "Group": "Hytale",
   "Name": "Ambience",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.ambience.AmbiencePlugin",
   "ServerVersion": "*",
@@ -528,7 +528,7 @@
 ,{
   "Group": "Hytale",
   "Name": "CreativeHub",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.creativehub.CreativeHubPlugin",
   "ServerVersion": "*",
@@ -541,7 +541,7 @@
 ,{
   "Group": "Hytale",
   "Name": "RandomTick",
-  "Version": "1.0.0",
+  "Version": "1.1.0",
   "Website": "https://hypixel.com/",
   "Main": "com.hypixel.hytale.builtin.randomtick.RandomTickPlugin",
   "ServerVersion": "*",
